@@ -4,3 +4,7 @@ debug/*
 build/*
 *.pyc
 *DS_Store
+*.swo
+*.swp
+*.swi
+

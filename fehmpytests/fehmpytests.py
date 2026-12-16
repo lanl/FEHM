@@ -936,7 +936,26 @@ class fehmTest(unittest.TestCase):
         
         os.chdir(self.maindir)
 
-                    
+    def zeol_dehydration(self):
+        """
+        Check zeolite initialization, water release, and heat balance.
+        Author: John P. Ortiz (jportiz@lanl.gov)
+        """
+        import runpy
+        os.chdir('zeol_dehydration')
+        try:
+            if os.path.exists('_output'):
+                shutil.rmtree('_output')
+            os.mkdir('_output')
+            os.chdir('_output')
+            self._run_fehm('')
+            checker_path = os.path.join('..', 'check_zeol.py')
+            check = runpy.run_path(checker_path)['check']
+            check('run.out', os.path.join('..', 'compare', 'expected.json'))
+        finally:
+            os.chdir(self.maindir)
+
+
     # Test Developer Functionality ############################################
         
     def test_case(self, name, parameters={}):
@@ -1522,6 +1541,7 @@ def suite(mode, test_case, log):
         suite.addTest(fehmTest('vapor_extraction', log))
         suite.addTest(fehmTest('wvtest', log))
         suite.addTest(fehmTest('rad_decay', log))   
+        suite.addTest(fehmTest('zeol_dehydration', log))
     
     elif mode == 'developer':
         #This mode will be a reduced set that runs faster.
@@ -1569,7 +1589,8 @@ def suite(mode, test_case, log):
         suite.addTest(fehmTest('vapor_extraction', log))
         suite.addTest(fehmTest('wvtest', log))
         suite.addTest(fehmTest('rad_decay', log))
-             
+        suite.addTest(fehmTest('zeol_dehydration', log)) 
+
     elif mode == 'solo':
         suite.addTest(fehmTest(test_case, log))
             
