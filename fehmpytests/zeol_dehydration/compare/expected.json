@@ -1,0 +1,29 @@
+{
+  "description": "Validated 0.10 zeol, coupled AWH: 100 W for days 0-5, zero heating for days 5-15; initial T 25 C, initial liquid saturation 0.20.",
+  "reference_source": "Corrected 2026-12-16 FEHM 3.6.3.3 output, with zeolite initialization and accepted-step fixes.",
+  "expected": {
+    "end_day": 15.0,
+    "final_node_1_temperature_C": 51.68205,
+    "final_fluid_water_kg": 69.8970,
+    "released_water_kg": 0.1203,
+    "final_fluid_rock_enthalpy_MJ": 82.9978,
+    "total_external_heat_MJ": 43.2,
+    "last_step_external_heat_MJ": 0.0,
+    "mineral_reaction_energy_MJ": 0.38465,
+    "initial_zeol_inventory_kg": 22.980749206542985,
+    "final_theta": 0.8584059658195952
+  },
+  "absolute_tolerances": {
+    "end_day": 1e-7,
+    "temperature_C": 0.05,
+    "fluid_water_kg": 0.002,
+    "released_water_kg": 0.003,
+    "enthalpy_MJ": 0.03,
+    "heat_MJ": 0.002,
+    "last_step_heat_MJ": 1e-5,
+    "mineral_energy_MJ": 0.02,
+    "initial_zeol_inventory_kg": 0.0001,
+    "theta": 0.0001
+  }
+}
+

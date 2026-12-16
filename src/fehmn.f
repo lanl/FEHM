@@ -486,7 +486,8 @@ c gaz 070620 added new interpolation for air
       use property_interpolate_2      
 c gaz 082121 added new interpolation for co2HT      
       use property_interpolate_3 
-      
+c jpo 20261216 added for zeolite initialization 
+      use comzeoli, only: izeolites, fwater, fwater_old
 c     added combi and comflow to get izonef and a_axy arrays
 c     in subroutine computefluxvalues
 
@@ -925,6 +926,11 @@ c
 c gaz calculate phase initial conditions      
 c gaz 122121   subroutine phase_count is attached to nr_stop_ctr.f            
        call phase_count(1,is_ch,is_ch_t)
+c**** jpo initialize zeolite hydration state ****
+       if (izeolites .ne. 0) then
+          call inzeol(1)
+       endif
+c jpo debug 20261216
        
 	 if(ico2.lt.0) then
             if (iout .ne. 0) write(iout,834) ifree1
@@ -1531,6 +1537,18 @@ c**** printout at specified intervals ****
             do im = 1, n
                pho(im) = phi(im)
             end do
+
+c
+c jpo Advance zeolite hydration state after successful timestep
+c
+            if (izeolites.ne.0) then
+               fwater_old(1:n0) = fwater(1:n0)
+c jpo debug
+               write(iout,*) 'ZEOL STEP ACCEPTED: ', l,
+     2              ' T=', t(1),
+     3              ' theta=', fwater_old(1)
+c jpo enddebug
+            endif
 
             if(ice.eq.0) then
 

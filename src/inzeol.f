@@ -190,6 +190,8 @@ C***********************************************************************
       integer iz,i
       real*8 skz,dskzt,qhz,dqhzt,water_pressure,dpdt,psat
 
+      write(iout,*) 'INZEOL CALLED WITH iz = ', iz
+
       if (iz.eq.0) then
          macro = 'zeol'
          izeolites = 1
@@ -220,6 +222,15 @@ c
      2          fwater(i), water_pressure, dpdt, skz, dskzt, qhz, dqhzt)
             fwater_old(i) = fwater(i)
          enddo
+
+c jpo debug 20261216
+         write(iout,*) 'ZEOL INITIALIZATION COMPLETE'
+         write(iout,*) 'Total water inventory (kg): ',
+     2              sum(kzeol(1:n0))
+         write(iout,*) 'Node 1 kzeol: ', kzeol(1)
+         write(iout,*) 'Node 1 fwater_old: ', fwater_old(1)
+
+
       endif
 
       return
