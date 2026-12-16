@@ -1172,6 +1172,12 @@ c s kelkar 3 July 2014, for calculating heat flow vectors
             end if
             call zeolites(t(i), kzeol(i), fwater_old(i), fwater(i), 
      2           water_pressure, dpdt, skz, dskzt, qhz, dqhzt)
+            if (i.eq.1) then
+               write(iout,*) 'ZEOL DEBUG: ',
+     2            dtot, t(i), kzeol(i),
+     3            fwater_old(i), fwater(i),
+     4            skz, qhz
+            endif
             skz = skz/dtot
             qhz = qhz/dtot
             if( ieos(i) .eq. 2 ) then
