@@ -948,10 +948,11 @@ class fehmTest(unittest.TestCase):
                 shutil.rmtree('_output')
             os.mkdir('_output')
             os.chdir('_output')
-            self._run_fehm('')
+            #  self._run_fehm('')
+            self._run_fehm('zeol_dehydration')
             checker_path = os.path.join('..', 'check_zeol.py')
             check = runpy.run_path(checker_path)['check']
-            check('run.out', os.path.join('..', 'compare', 'expected.json'))
+            check('zeol_dehydration.out', os.path.join('..', 'compare', 'expected.json'))
         finally:
             os.chdir(self.maindir)
 
