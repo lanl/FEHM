@@ -62,6 +62,7 @@ For Developers, Run Full to include tests under development: ```python fehmpytes
 | [**wvtest**](/test-details/wvtest.md)  | **Unsaturated Diffusion test**<br>  dry-out by evaporation using one-way heat pipe  |
 
 
+
 ## Test Cases for New Capabilities Under Development
 
 These represent new capabilities under development. They are not included in the default fehmpytests until finished.
@@ -71,6 +72,7 @@ These represent new capabilities under development. They are not included in the
 | [**darcy2D**](/test-details/darcy2D.md)  | **Test 2D Darcy vs non-Darcy flow**<br> Zeng and Grigg (2006) liquid pump test | These are first version tests from George |
 | [**non_darcy**](https://github.com/lanl/FEHM/blob/gaz-nondarcy2/fehmpytests/non_darcy/README.md)  | **Test 2D Darcy vs non-Darcy flow**<br> liquid, gas, 2phase| dev branch gaz-nondarcy2 |
 | [**non_darcy_dfn**](https://github.com/lanl/FEHM/blob/gaz-nondarcy2/fehmpytests/non_darcy_dfn/README.md)  | **Test 2D in 3D Darcy vs non-Darcy flow**<br> dfn single fracture tests| dev branch gaz-nondarcy2 |
+| [**zeol_dehydration**](/test-details/zeol_dehydration.md)  | **Zeolite mineral dehydration**<br> Coupling between the zeolite water-balance calculation and water-mass and thermal-energy equations  | dev branch gaz-nondarcy3 |
 
 
 

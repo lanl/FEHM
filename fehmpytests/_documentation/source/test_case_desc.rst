@@ -22,4 +22,5 @@ Test-Case Descriptions
 .. automethod:: fehmpytests.fehmTest.sorption
 .. automethod:: fehmpytests.fehmTest.theis
 .. automethod:: fehmpytests.fehmTest.toronyi
+.. automethod:: fehmpytests.fehmTest.zeol_dehydration
 

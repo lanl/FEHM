@@ -1,0 +1,10 @@
+root: zeol_dehydration 
+input: ../input/zeol_dehydration.dat
+outpu: zeol_dehydration.out
+gridf: ../input/grid.inp 
+rsto: zeol_dehydration.fin
+error: zeol_dehydration.err
+check: zeol_dehydration.chk
+
+none
+0
