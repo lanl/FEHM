@@ -1,0 +1,70 @@
+# MHYD dehydration test - completely dry initial conditions
+# Coupled air-water-heat with heating to drive dehydration
+sol
+  1 -1
+# CTRL
+ctrl
+10 1e-6 8
+1 0 0 1
+
+1 0 1.0
+50 1.2 1.5e-8 1.5
+1 0
+# Node
+node
+2
+1 5
+# Uniform porous rock
+rock
+  1 0 0 2165. 931. 0.35
+
+# Higher permeability to allow heat dissipation
+perm
+  1 0 0 1.e-13 1.e-13 1.e-13
+
+# Thermal conductivity (W/m/K)
+cond
+  1 0 0 2.0 2.0 2.0
+
+# Linear relative permeability and capillary pressure
+rlp
+  1 0.05 0.0 1.0 1.0 0.2 1.0
+
+  1 0 0 1
+
+# Initially completely dry: 0.001 saturation, 0.10 MPa
+# Phase state 3 = superheated vapor
+pres
+  1 0 0 0.10 0.001 2
+
+# Noncondensible gas, full three-DOF solution
+# Start at 80 C 
+ngas
+  3
+  1 0 0 -80.0
+
+  1 0 0 0.0
+
+  1 0 0 0.0
+
+# Epsomite fraction = 5% by solid mass
+# Fast kinetics to observe dehydration: k0=1e-4
+mhyd
+ 1 0 0 1 0.05 1.0e-4 60.0
+
+# Moderate heating: 200 W for 20 days
+boun
+model 1
+ti
+3
+0.0 20.0  1.e20
+dse
+-0.0002 0.0  0.0
+
+1 0 0 1
+
+# 40-day simulation 
+time
+  1.e-6 40.0 100000 25 2026 12 0.0
+
+stop

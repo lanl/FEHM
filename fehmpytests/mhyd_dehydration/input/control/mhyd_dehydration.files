@@ -1,0 +1,10 @@
+root: mhyd_dehydration 
+input: ../input/mhyd_dehydration.dat
+outpu: mhyd_dehydration.out
+gridf: ../input/grid.inp 
+rsto: mhyd_dehydration.fin
+error: mhyd_dehydration.err
+check: mhyd_dehydration.chk
+
+none
+0

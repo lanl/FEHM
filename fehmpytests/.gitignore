@@ -1,1 +1,6 @@
 *_output
+**/*.err
+**/*.chk
+**/*.md
+**/fail_log.txt
+

@@ -977,6 +977,26 @@ class fehmTest(unittest.TestCase):
             os.chdir(self.maindir)
 
 
+    def mhyd_dehydration(self):
+        """
+        Check mhyd module: active epsomite dehydration under dry, hot conditions.
+        Author: John P. Ortiz (jportiz@lanl.gov)
+        """
+        import runpy
+        os.chdir('mhyd_dehydration')
+        try:
+            if os.path.exists('_output'):
+                shutil.rmtree('_output')
+            os.mkdir('_output')
+            os.chdir('_output')
+            self._run_fehm('mhyd_dehydration')
+            checker_path = os.path.join('..', 'check_mhyd.py')
+            check = runpy.run_path(checker_path)['check']
+            check('mhyd_dehydration.out', os.path.join('..', 'compare', 'expected.json'))
+        finally:
+            os.chdir(self.maindir)
+
+
     # Test Developer Functionality ############################################
         
     def test_case(self, name, parameters={}):
@@ -1564,6 +1584,7 @@ def suite(mode, test_case, log):
         suite.addTest(fehmTest('rad_decay', log))   
         suite.addTest(fehmTest('zeol_dehydration', log))
         suite.addTest(fehmTest('mhyd_epsomite', log))
+        suite.addTest(fehmTest('mhyd_dehydration', log))
     
     elif mode == 'developer':
         #This mode will be a reduced set that runs faster.
@@ -1613,6 +1634,7 @@ def suite(mode, test_case, log):
         suite.addTest(fehmTest('rad_decay', log))
         suite.addTest(fehmTest('zeol_dehydration', log)) 
         suite.addTest(fehmTest('mhyd_epsomite', log))
+        suite.addTest(fehmTest('mhyd_dehydration', log))
 
     elif mode == 'solo':
         suite.addTest(fehmTest(test_case, log))
