@@ -1,0 +1,10 @@
+root: mhyd_simple 
+input: ../input/mhyd_simple.dat
+outpu: mhyd_simple.out
+gridf: ../input/grid.inp 
+rsto: mhyd_simple.fin
+error: mhyd_simple.err
+check: mhyd_simple.chk
+
+none
+0

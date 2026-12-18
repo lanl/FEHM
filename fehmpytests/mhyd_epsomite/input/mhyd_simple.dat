@@ -1,0 +1,70 @@
+# Test case for mhyd module - epsomite dehydration
+# Coupled air-water-heat
+sol
+  1 -1
+# CTRL
+ctrl
+10 1e-6 8
+1 0 0 1
+
+1 0 1.0
+25 1.2 1.5e-8 1.5
+1 0
+# Node
+node
+2
+1 5
+# Uniform porous rock
+rock
+  1 0 0 2165. 931. 0.35
+
+# Intrinsic permeability (m^2)
+perm
+  1 0 0 1.e-15 1.e-15 1.e-15
+
+# Thermal conductivity (W/m/K)
+cond
+  1 0 0 2.0 2.0 2.0
+
+# Linear relative permeability and capillary pressure
+rlp
+  1 0.05 0.0 1.0 1.0 0.2 1.0
+
+  1 0 0 1
+
+# Initially 20% liquid saturated
+# Total pressure = 0.10 MPa
+pres
+  1 0 0 0.10 0.20 2
+
+# Noncondensible gas, full three-DOF solution
+# Negative 25 initializes at +25 C
+ngas
+  3
+  1 0 0 -25.0
+
+  1 0 0 0.0
+
+  1 0 0 0.0
+
+# Epsomite fraction = 10% by solid mass
+mhyd
+ 1 0 0 1 0.1 1.0e-7 80.0
+
+# Distributed heat source, 100 W total (5 days, then turn off)
+boun
+model 1
+ti
+3
+0.0 5.0  1.e20
+dse
+-0.0001 0.0  0.0
+
+1 0 0 1
+
+# 15-day simulation
+time
+  1.e-5 15.0 20000 10 2026 12 0.0
+
+stop
+

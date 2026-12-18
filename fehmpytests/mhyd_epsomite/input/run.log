@@ -1,0 +1,44 @@
+At line 415 of file cntlin.f (unit = 12, file = 'none')
+Fortran runtime error: End of file
+
+Error termination. Backtrace:
+#0  0x7f92ea0e38d2 in ???
+#1  0x7f92ea0e43c9 in ???
+#2  0x7f92ea0e4f1f in ???
+#3  0x7f92ea329eeb in ???
+#4  0x7f92ea32a907 in ???
+#5  0x7f92ea32a9e4 in ???
+#6  0x7f92ea32cc8a in ???
+#7  0x7f92ea32d537 in ???
+#8  0x462863 in ???
+#9  0x462aa5 in ???
+#10  0x661adb in ???
+#11  0x4fe835 in ???
+#12  0x666091 in ???
+#13  0x4024e6 in ???
+#14  0x7f92e9d881b6 in __libc_start_call_main
+	at ../sysdeps/nptl/libc_start_call_main.h:58
+#15  0x7f92e9d8826b in __libc_start_main_impl
+	at ../csu/libc-start.c:392
+#16  0x402510 in ???
+	at ../sysdeps/x86_64/start.S:115
+#17  0xffffffffffffffff in ???
+FEHM V3.6.3.3 0126 ND:DEV        12/18/2026    22:02:02
+
+Copyright  2015.   Los Alamos National Security, LLC.  This material was
+produced under U.S. Government contract DE-AC52-06NA25396 for Los Alamos
+National  Laboratory  (LANL),  which is operated by  Los Alamos National
+Security, LLC  for the U. S. Department of Energy.  The U. S. Government
+has rights to use, reproduce, and distribute this software.  Neither the
+U. S. Government nor Los Alamos National Security, LLC or persons acting
+on their behalf,  make any warranty,  express or implied, or assumes any
+liability for the accuracy, completeness, or usefulness of the software,
+any information pertaining to the software,  or  represents that its use
+would not infringe privately owned rights.
+
+The  software  being licensed  may  be Export Controlled.  It may not be
+distributed  or  used by individuals  or entities prohibited from having
+access to the software package, pursuant to United States export control
+laws and regulations. An export control review and determination must be
+completed before LANS will provide access to the identified Software.
+

@@ -1,0 +1,22 @@
+{
+  "description": "MHYD module test: 10% epsomite, coupled AWH, 100 W heating for days 0-5, zero heating for days 5-15; initial T 25 C, initial liquid saturation 0.20. Slow kinetics (k0=1e-7) at low temperature - no dehydration expected.",
+  "reference_source": "FEHM 3.6.3.3 with mhyd module, 2026-12-18 implementation.",
+  "expected": {
+    "end_day": 15.0,
+    "final_node_1_temperature_C": 51.93792,
+    "final_fluid_water_kg": 69.7767,
+    "final_fluid_rock_enthalpy_MJ": 83.3824,
+    "total_external_heat_MJ": 43.2,
+    "initial_mineral_inventory_kg": 140.725,
+    "final_xi": 0.0
+  },
+  "absolute_tolerances": {
+    "end_day": 1e-7,
+    "temperature_C": 0.05,
+    "fluid_water_kg": 0.002,
+    "enthalpy_MJ": 0.03,
+    "heat_MJ": 0.002,
+    "mineral_inventory_kg": 0.001,
+    "xi": 1e-6
+  }
+}
