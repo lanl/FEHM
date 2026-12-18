@@ -101,6 +101,7 @@
       use comcouple
       use compart
       use comzeoli
+      use commhyd
       use comdti
       use comai
       use comsptr
@@ -651,6 +652,12 @@ c      if(allocated(dvas)) deallocate(dvas)
       if(allocated(kzeol)) deallocate(kzeol)
       if(allocated(fwater)) deallocate(fwater)
       if(allocated(fwater_old)) deallocate(fwater_old)
+      if(allocated(mineral_type)) deallocate(mineral_type)
+      if(allocated(mineral_mass_initial)) 
+     &     deallocate(mineral_mass_initial)
+      if(allocated(xi)) deallocate(xi)
+      if(allocated(xi_old)) deallocate(xi_old)
+      if(allocated(mineral_params)) deallocate(mineral_params)
       if(allocated(nelm_primary)) deallocate(nelm_primary)
       if(allocated(nelmdg_primary)) deallocate(nelmdg_primary)
       if(allocated(istrw_primary)) deallocate(istrw_primary)

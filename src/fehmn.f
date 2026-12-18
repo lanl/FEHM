@@ -488,6 +488,8 @@ c gaz 082121 added new interpolation for co2HT
       use property_interpolate_3 
 c jpo 20261216 added for zeolite initialization 
       use comzeoli, only: izeolites, fwater, fwater_old
+c jpo 20261218 added for mineral hydration/dehydration
+      use commhyd, only: imhyd, xi, xi_old
 c     added combi and comflow to get izonef and a_axy arrays
 c     in subroutine computefluxvalues
 
@@ -929,6 +931,10 @@ c gaz 122121   subroutine phase_count is attached to nr_stop_ctr.f
 c**** jpo initialize zeolite hydration state ****
        if (izeolites .ne. 0) then
           call inzeol(1)
+       endif
+c**** jpo initialize mineral hydration state ****
+       if (imhyd .ne. 0) then
+          call inmhyd(1)
        endif
 c jpo debug 20261216
        
@@ -1547,6 +1553,17 @@ c jpo debug
                write(iout,*) 'ZEOL STEP ACCEPTED: ', l,
      2              ' T=', t(1),
      3              ' theta=', fwater_old(1)
+c jpo enddebug
+            endif
+c
+c jpo Advance mineral hydration state after successful timestep
+c
+            if (imhyd.ne.0) then
+               xi_old(1:n0) = xi(1:n0)
+c jpo debug
+               write(iout,*) 'MHYD STEP ACCEPTED: ', l,
+     2              ' T=', t(1),
+     3              ' xi=', xi_old(1)
 c jpo enddebug
             endif
 

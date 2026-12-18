@@ -316,6 +316,8 @@ C***********************************************************************
       use comwt
       use comxi, only : nmfil, cform
       use comzeoli
+      use commhyd
+
       use davidi
 	use trxnvars
       use commass_AWH, only : imass_phase, ivar_mass
@@ -2530,6 +2532,8 @@ c gaz 052322 check for mass variable input for AWH
          ivboun = 1
       else if (macro .eq. 'zeol') then
          izeolites = 1
+      else if (macro .eq. 'mhyd') then
+         imhyd = 1
       else if (macro .eq. 'strs') then
          call start_macro(inpt, locunitnum, macro)
          read(locunitnum,*) istrs, ihms

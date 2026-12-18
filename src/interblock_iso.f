@@ -923,6 +923,8 @@ C***********************************************************************
       use davidi
       use comflow
       use comzeoli
+      use commhyd
+
       implicit none
 c
       logical bit
@@ -951,6 +953,8 @@ c
       real*8  dvmekb, dvmckb, dva_bar
       real*8  dvame, dvamet, skz, qhz, dskzt1, dqhzt1, dskzt2
       real*8  dqhzt2, water_pressure, fracm, frace, fracc
+      real*8  skm, qhm, dskmt1, dskmt2, dqhmt1, dqhmt2
+      real*8  water_activity_mhyd
       real*8  deni_old, denei_old, denpci_old, wat_mass, air_mass
       real*8  energy, sx1d, axi, ayi, azi, alxi, avxi, alyi, avyi
       real*8  alzi, avzi, pvii, phii, dili, divi, ti, swi
@@ -1426,10 +1430,43 @@ c
          end if
       end if
 c
+c Mineral hydration/dehydration reactions
+c
+      skm = 0.
+      qhm = 0.
+      dskmt1 = 0.
+      dskmt2 = 0.
+      dqhmt1 = 0.
+      dqhmt2 = 0.
+      
+      if( imhyd .ne. 0 .and. mineral_mass_initial(i) .gt. 0. ) then
+c        Compute water activity
+         call compute_water_activity(i, t(i), pho(i), s(i),
+     &        ieos(i), water_activity_mhyd)
+         
+c        Call mineral reaction
+         call mineral_reactions(t(i), water_activity_mhyd,
+     &        mineral_type(i), mineral_mass_initial(i),
+     &        xi_old(i), dtot, mineral_params(i,:),
+     &        xi(i), skm, qhm, dskmt1, dqhmt1)
+         
+         if( ieos(i) .eq. 2 ) then
+c           Vapor-dominated
+            dskmt2 = dskmt1
+            dqhmt2 = dqhmt1
+            dskmt1 = 0.
+            dqhmt1 = 0.
+         else
+c           Liquid-dominated
+            dskmt2 = 0.
+            dqhmt2 = 0.
+         end if
+      end if
+c
 c add source terms
 c
-          a(iz+nrhs(1))=a(iz+nrhs(1))+sk(i)
-          a(iz+nrhs(2))=a(iz+nrhs(2))+qh(i)
+          a(iz+nrhs(1))=a(iz+nrhs(1))+sk(i)+skm
+          a(iz+nrhs(2))=a(iz+nrhs(2))+qh(i)+qhm
           a(iz+nrhs(3))=a(iz+nrhs(3))+qc(i)+qhz
 
       enddo

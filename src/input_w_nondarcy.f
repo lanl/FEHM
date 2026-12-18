@@ -1679,6 +1679,10 @@ c**** return to main program because all data is read ****
       else if (macro .eq. 'zeol') then
 c**** Zeolite water balance input
          call inzeol(0)
+      else if (macro .eq. 'mhyd') then
+c**** Mineral hydration/dehydration input
+         call inmhyd(0)
+
 
       else if (macro .eq. 'zone') then
 c**** set zone information ****

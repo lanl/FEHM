@@ -124,6 +124,8 @@ C -------- PHS  21 Aug 2003
 C ---  Removed coupling with gas diffusion in ADIF case
 
       use comzeoli
+      use commhyd
+
       use comflow
       use davidi
       use comji
@@ -180,6 +182,8 @@ C ---  Removed coupling with gas diffusion in ADIF case
       real*8  enli, enlkb, envi, envkb, envmi, envmkb
       real*8  phii, phikb, pvii, pvikb, pvxy, pxy, pxyi, pxyh
       real*8  psat, qhz, radi, radkb, skz
+      real*8  skm, qhm, dskmt1, dskmt2, dqhmt1, dqhmt2
+      real*8  water_activity_mhyd
       real*8  swi, sx1d, sx2c, sx2t, sx3c, sx3t, sx4d, sx4h, sxzt
       real*8  thxi, thxkb, thyi, thykb, thzi, thzkb, ti
       real*8  vcxy, vcxyf, vexy, vexyf, vxy, vxyd, vxyf, water_pressure
@@ -1194,16 +1198,58 @@ c s kelkar 3 July 2014, for calculating heat flow vectors
          end if
       end if
 
-      bp(iz+nrhs(1))=bp(iz+nrhs(1))+sx1d*deni(i)+sk(i)+ skz
-      bp(iz+nrhs(2))=bp(iz+nrhs(2))+sx1d*denei(i)+qh(i)+ qhz
+c Mineral hydration/dehydration reactions
+      skm = 0.
+      qhm = 0.
+      dskmt1 = 0.
+      dqhmt1 = 0.
+      dskmt2 = 0.
+      dqhmt2 = 0.
+
+      if( imhyd .ne. 0) then
+         if ( mineral_mass_initial(i) .gt. 0. ) then
+c           Compute water activity
+            call compute_water_activity(i, t(i), pho(i), s(i),
+     &           ieos(i), water_activity_mhyd)
+            
+c           Call mineral reaction
+            call mineral_reactions(t(i), water_activity_mhyd,
+     &           mineral_type(i), mineral_mass_initial(i),
+     &           xi_old(i), dtot, mineral_params(i,:),
+     &           xi(i), skm, qhm, dskmt1, dqhmt1)
+            
+c           Note: skm and qhm are in kg/s and MJ/s from mineral_reactions
+c           These will be added to residuals below
+            
+            if( ieos(i) .eq. 2 ) then
+c              Vapor-dominated: derivatives wrt air pressure variable
+               dskmt2 = dskmt1
+               dqhmt2 = dqhmt1
+               dskmt1 = 0.
+               dqhmt1 = 0.
+            else
+c              Liquid-dominated: derivatives wrt temperature
+c              dskmt1 and dqhmt1 already set from mineral_reactions
+               dskmt2 = 0.
+               dqhmt2 = 0.
+            end if
+         end if
+      end if
+
+      bp(iz+nrhs(1))=bp(iz+nrhs(1))+sx1d*deni(i)+sk(i)+ skz + skm
+      bp(iz+nrhs(2))=bp(iz+nrhs(2))+sx1d*denei(i)+qh(i)+ qhz + qhm
       bp(iz+nrhs(3))=bp(iz+nrhs(3))+sx1d*denpci(i)+qc(i)
       a(jmia+nmat(1))=a(jmia+nmat(1))+sx1d*dmpf(i)+dq(i)
-      a(jmia+nmat(2))=a(jmia+nmat(2))+sx1d*dmef(i)+dqt(i) + dskzt1
+      a(jmia+nmat(2))=a(jmia+nmat(2))+sx1d*dmef(i)+dqt(i) + dskzt1 
+     &     + dskmt1
 c gaz debug 121104 now have a derivative wrt air pressure;see thrmwc
       a(jmia+nmat(3))=a(jmia+nmat(3))+sx1d*dmc(i) +dqpc(i) + dskzt2
+     &     + dskmt2
       a(jmia+nmat(4))=a(jmia+nmat(4))+sx1d*depf(i)+dqh(i)
       a(jmia+nmat(5))=a(jmia+nmat(5))+sx1d*deef(i)+deqh(i) + dqhzt1
+     &     + dqhmt1
       a(jmia+nmat(6))=a(jmia+nmat(6))+sx1d*dec(i)+dcqh(i) + dqhzt2
+     &     + dqhmt2
       a(jmia+nmat(7))=a(jmia+nmat(7))+sx1d*dcp(i)+dqc(i)
       a(jmia+nmat(8))=a(jmia+nmat(8))+sx1d*dce(i)+deqc(i)
       a(jmia+nmat(9))=a(jmia+nmat(9))+sx1d*dcc(i)+dcqc(i)

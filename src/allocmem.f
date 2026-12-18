@@ -229,6 +229,7 @@ C***********************************************************************
       use comcouple
       use compart
       use comzeoli
+      use commhyd
       use comdti
       use comai
       use comsptr
@@ -1032,6 +1033,12 @@ c     allocate memotry to upwind arrays ***
       end if
       if( izeolites .eq. 1 ) then
          allocate(kzeol(n0),fwater(n0),fwater_old(n0))
+      end if
+      if( imhyd .eq. 1 ) then
+         allocate(mineral_type(n0))
+         allocate(mineral_mass_initial(n0))
+         allocate(xi(n0), xi_old(n0))
+         allocate(mineral_params(n0, 7))
       end if
 
 c---------- PHS 4/13/05 added sink_integ to integrate the source 
