@@ -103,9 +103,10 @@
       dxi = xi_new_val - xi_old_val
 
 !     Water source (kg/s): 3 mol H2O per mol epsomite
+!     NOTE: Negative sign because FEHM convention is source < 0
       water_per_mole_reaction = stoich_water * 0.018015d0
       moles_mineral = mineral_mass_total / MW_epsomite
-      water_source = water_per_mole_reaction * moles_mineral * dxi / dt
+      water_source = -water_per_mole_reaction * moles_mineral * dxi / dt
 
 !     Energy sink (MJ/s): ΔHr(T) × moles converted
       enthalpy_sink = DHr_T * moles_mineral * dxi / (dt * 1000.0d0)
@@ -120,7 +121,7 @@
       ddxi_dt_dT = dk_dT * (1.0d0 - xi_old_val) * driving_factor +
      &     k_T * (1.0d0 - xi_old_val) * ddriving_dT
 
-      dwater_dT = water_per_mole_reaction * moles_mineral * ddxi_dt_dT
+      dwater_dT = -water_per_mole_reaction * moles_mineral * ddxi_dt_dT
       denthalpy_dT = (dDHr_dT * moles_mineral * dxi / dt + 
      &     DHr_T * moles_mineral * ddxi_dt_dT) / 1000.0d0
 

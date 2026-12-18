@@ -1,14 +1,14 @@
 {
-  "description": "MHYD dehydration test: 5% epsomite, coupled AWH, dry initial conditions (s=0.001), 200 W heating for 20 days; initial T 80 C. Fast kinetics (k0=1e-4, Ea=60 kJ/mol) to demonstrate active dehydration.",
-  "reference_source": "FEHM 3.6.3.3 with mhyd module, 2026-12-18 implementation.",
+  "description": "MHYD dehydration test: 5% epsomite, coupled AWH, dry initial conditions (s=0.001), 200 W heating for 20 days; initial T 80 C. Fast kinetics (k0=1e-4, Ea=60 kJ/mol) to demonstrate active dehydration. Physics verified: water mass increases by 0.0237 kg (matches stoichiometry).",
+  "reference_source": "FEHM 3.6.3.3 with mhyd module, 2026-12-18 implementation, sign fix applied.",
   "expected": {
     "end_day": 40.0,
-    "final_node_1_temperature_C": 343.04,
-    "final_fluid_water_kg": 0.4189,
-    "final_fluid_rock_enthalpy_MJ": 450.74,
+    "final_node_1_temperature_C": 342.93,
+    "final_fluid_water_kg": 0.4664,
+    "final_fluid_rock_enthalpy_MJ": 450.0,
     "total_external_heat_MJ": 345.6,
     "initial_mineral_inventory_kg": 70.3625,
-    "final_xi": 0.001542
+    "final_xi": 0.001540
   },
   "absolute_tolerances": {
     "end_day": 1e-7,
