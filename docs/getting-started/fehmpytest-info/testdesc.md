@@ -73,6 +73,8 @@ These represent new capabilities under development. They are not included in the
 | [**non_darcy**](https://github.com/lanl/FEHM/blob/gaz-nondarcy2/fehmpytests/non_darcy/README.md)  | **Test 2D Darcy vs non-Darcy flow**<br> liquid, gas, 2phase| dev branch gaz-nondarcy2 |
 | [**non_darcy_dfn**](https://github.com/lanl/FEHM/blob/gaz-nondarcy2/fehmpytests/non_darcy_dfn/README.md)  | **Test 2D in 3D Darcy vs non-Darcy flow**<br> dfn single fracture tests| dev branch gaz-nondarcy2 |
 | [**zeol_dehydration**](/test-details/zeol_dehydration.md)  | **Zeolite mineral dehydration**<br> Coupling between the zeolite water-balance calculation and water-mass and thermal-energy equations  | dev branch gaz-nondarcy3 |
+| [**mhyd_epsomite**](/test-details/mhyd_epsomite.md)  | **Mineral hydrate initialization test**<br> Validates epsomite state tracking and confirms no spurious dehydration below temperature threshold | dev branch feature/mineral-hydration |
+| [**mhyd_dehydration**](/test-details/mhyd_dehydration.md)  | **Active epsomite dehydration under dry, hot conditions**<br> Validates water mass balance, reaction kinetics, and energy accounting with stoichiometric precision | dev branch feature/mineral-hydration |
 
 
 
